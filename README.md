@@ -1,14 +1,11 @@
-﻿# Codex Profiles Client
+# Codex Profiles Client
 
-Customer binary distribution for Windows.
+Windows customer binary distribution. No development source or build scripts are stored in this repository.
 
-This repository is intentionally artifact-only. It contains the signed release artifact metadata and the compiled EXE. Application source, build scripts, tests, server code, administrator tools, credentials, account data, and session data are not included.
+## Release 1.0.0.13
 
-## Release 1.0.0.12
+Download the EXE from Releases. Its checksum is in the matching `.sha256` file. `release.json` contains the exact signed release payload and RSA-SHA256 signature. The official client embeds the publisher verification key and verifies server update manifests before downloading updates.
 
-- File: `CodexProfiles.Client-1.0.0.12.exe`
-- SHA-256: see `CodexProfiles.Client-1.0.0.12.exe.sha256` or `release.json`
-- Install: download the EXE and run it on Windows.
-- User state is kept under `%LOCALAPPDATA%\CodexProfilesClient`.
+This build includes .NET obfuscation, minified JS/VSIX, device proof and short-lived service access. User data is stored under `%LOCALAPPDATA%\CodexProfilesClient`.
 
-The service endpoint and feature entitlements are embedded in the customer build and are managed by the service operator.
+The executable is not Authenticode-signed. The free publisher manifest signature authenticates update metadata; it is separate from Windows publisher trust.
