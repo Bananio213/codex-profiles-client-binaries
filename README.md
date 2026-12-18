@@ -1,11 +1,21 @@
 # Codex Profiles Client
 
-Windows customer binary distribution. No development source or build scripts are stored in this repository.
+Готовый клиент Windows. Репозиторий содержит EXE, контрольные суммы и подписанный
+манифест обновления. Исходники и сценарии сборки в него не включаются.
 
-## Release 1.0.0.13
+## Версия 1.0.0.14
 
-Download the EXE from Releases. Its checksum is in the matching `.sha256` file. `release.json` contains the exact signed release payload and RSA-SHA256 signature. The official client embeds the publisher verification key and verifies server update manifests before downloading updates.
+Скачайте EXE из Releases и проверьте SHA-256 по соответствующему файлу.
+Манифест release.json подписан RSA-SHA256 существующим ключом издателя.
 
-This build includes .NET obfuscation, minified JS/VSIX, device proof and short-lived service access. User data is stored under `%LOCALAPPDATA%\CodexProfilesClient`.
+Автосмена поддерживает личные добавленные аккаунты и доступный серверный пул.
+Выбор аккаунта и управление продолжением выполняются на VPS. Тексты диалога,
+команды, результаты инструментов и личные токены остаются на ПК.
+На тарифе Free автосмена недоступна; обычная работа в аккаунте сохранена.
 
-The executable is not Authenticode-signed. The free publisher manifest signature authenticates update metadata; it is separate from Windows publisher trust.
+Данные клиента: %LOCALAPPDATA%\CodexProfilesClient.
+EXE защищён Obfuscar, JS и VSIX минифицированы. Клиент использует подпись
+устройства и временный доступ к общему пулу.
+
+EXE не подписан Authenticode. Подпись манифеста подтверждает обновление;
+она не заменяет доверенного Windows издателя.
