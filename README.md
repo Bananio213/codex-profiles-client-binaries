@@ -3,7 +3,14 @@
 Готовый клиент Windows. Репозиторий содержит EXE, контрольные суммы и подписанный
 манифест обновления. Исходники и сценарии сборки в него не включаются.
 
-## Версия 1.0.0.19
+## Версия 1.0.0.20
+
+[Скачать клиент для Windows](https://github.com/Bananio213/codex-profiles-client-binaries/releases/download/v1.0.0.20/CodexProfiles.Client-1.0.0.20.exe) · [SHA-256](https://github.com/Bananio213/codex-profiles-client-binaries/releases/download/v1.0.0.20/CodexProfiles.Client-1.0.0.20.exe.sha256)
+
+В главном окне Graphite Glass можно найти профиль, посмотреть остаток лимитов
+за 5 часов и 7 дней и открыть личный кабинет. Внизу видны тариф, состояние
+моста и доступность общего пула. Доступны тёмная и светлая темы.
+Если Microsoft Edge WebView2 Runtime недоступен, откроется классический интерфейс.
 
 Скачайте EXE из Releases и проверьте SHA-256 по соответствующему файлу.
 Манифест release.json подписан RSA-SHA256 существующим ключом издателя.
