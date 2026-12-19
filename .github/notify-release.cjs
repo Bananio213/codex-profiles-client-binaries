@@ -3,7 +3,15 @@
 // import only an artifact whose manifest verifies with the publisher key on VPS.
 const fs=require('node:fs');
 async function main(){
-    const event=JSON.parse(fs.readFileSync(process.env.GITHUB_EVENT_PATH,'utf8')),release=event.release;
+    const event=JSON.parse(fs.readFileSync(process.env.GITHUB_EVENT_PATH,'utf8'));let release=event.release;
+    if(!release){
+        const tag=process.env.RELEASE_TAG;
+        if(!tag)throw Error('Release event or RELEASE_TAG is required');
+        const repository=process.env.GITHUB_REPOSITORY;
+        const response=await fetch(`https://api.github.com/repos/${repository}/releases/tags/${encodeURIComponent(tag)}`,{headers:{authorization:'Bearer '+process.env.GITHUB_TOKEN,accept:'application/vnd.github+json','x-github-api-version':'2022-11-28'},signal:AbortSignal.timeout(60000)});
+        if(!response.ok)throw Error('GitHub release lookup failed '+response.status);
+        release=await response.json();
+    }
     if(!release||release.draft||release.prerelease)throw Error('Publish a stable GitHub Release with signed assets');
     const origin=process.env.CPS_UPDATE_ORIGIN||'https://api.codex-2d7103cc.168-222-254-10.sslip.io';
     if(new URL(origin).protocol!=='https:')throw Error('HTTPS required');

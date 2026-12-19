@@ -2,6 +2,12 @@ name: Publish mandatory desktop update
 on:
   release:
     types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing stable release tag to import
+        required: true
+        type: string
 permissions:
   contents: read
 jobs:
@@ -16,5 +22,6 @@ jobs:
       - name: Import signed release into update service
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.event.inputs.tag }}
           CPS_RELEASE_IMPORT_TOKEN: ${{ secrets.CPS_RELEASE_IMPORT_TOKEN }}
         run: node .github/notify-release.cjs
