@@ -1,0 +1,18 @@
+# Downloads belong in Releases, not the repository tree.
+/*.exe
+/*.zip
+/*.sha256
+/release.json
+/SHA256SUMS.txt
+*.pem
+*.key
+*.pfx
+.env
+.env.*
+auth.json
+client.json
+profiles.xml
+secrets/
+history/
+node_modules/
+*.log
