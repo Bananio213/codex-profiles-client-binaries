@@ -23,7 +23,7 @@ async function main(){
     async function post(path,body){const r=await fetch(origin+'/updates/import/'+path,{method:'POST',redirect:'error',headers:{authorization:'Bearer '+process.env.CPS_RELEASE_IMPORT_TOKEN,'content-type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(30000)});const result=await r.json();if(!r.ok)throw Error('Release import failed '+r.status+' '+result.error?.code);return result;}
     const result=await post('start',{...signed,notes:(release.body||'').slice(0,4000)});
     if(!result.published){try{for(let offset=result.uploaded||0;offset<raw.length;offset+=16000)await post(result.id+'/upload',{offset,data:raw.subarray(offset,offset+16000).toString('base64')});await post(result.id+'/publish',{});}catch(error){const current=await post('start',signed);if(!current.published)throw error;}}
-    process.stdout.write(JSON.stringify({version:payload.version,edition:payload.edition||payload.channel,mandatory:true,id:result.id})+'\n');
+    process.stdout.write(JSON.stringify({version:payload.version,edition:payload.edition||payload.channel,mandatory:payload.mandatory,id:result.id})+'\n');
 }
 if(require.main===module)main().catch(error=>{console.error(error.message);process.exit(1);});
 module.exports={main};
